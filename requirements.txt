@@ -1,0 +1,5 @@
+# Python 3.11+ on Windows, with LTspice 24 installed (https://www.analog.com/ltspice)
+numpy
+matplotlib
+pillow
+spicelib   # reads LTspice .raw files
