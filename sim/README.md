@@ -29,21 +29,6 @@ sim/
 
 `benches.py build` copies `opamp.sub` (LTspice's ideal op-amp, owned by Analog Devices) from your LTspice install into `S2_cmrr_mc/` and `S8_opamp_swap/`, so each deck finds it next to its netlist.
 
-## Commands
-
-```bash
-cd sim/tools
-python benches.py build            # all benches, or e.g.: python benches.py build S3 S4
-python benches.py run              # LTspice batch runs (the LT6020 model is encrypted, so LTspice runs it itself)
-python benches.py mc               # S2 Monte Carlo in LTspice (2 x 500 runs)
-python make_plt.py                 # plot settings for the waveform windows
-python plots.py                    # backup plots -> results/plots, numbers -> results/data
-powershell -File capture_all.ps1 -benches "S4_chain_ac,S5_noise"                  # LTspice schematic images
-powershell -File capture_all.ps1 -benches "S4_chain_ac,S5_noise" -kind waveform   # LTspice waveform images
-```
-
-`capture_all.ps1` opens LTspice, drives it, and closes it again for every bench. Leave the mouse and keyboard alone while it runs. It turns off LTspice's *Print Monochrome* option only while capturing, so the images keep LTspice's colours, then restores it.
-
 ## Model choices (details in [05 — LTspice Simulation](../docs/05_LTspice_Simulation.md))
 
 - Signal path: **LT6020**. The ADA4528-1 model does not converge in the full circuit.

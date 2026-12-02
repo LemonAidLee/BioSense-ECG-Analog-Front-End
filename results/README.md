@@ -2,7 +2,7 @@
 
 Every number below is **simulated** in LTspice 24.0.12 and compared with the **hand calculation** in [the design documents](../docs/README.md). The raw values are in [data/measured.json](data/measured.json).
 
-- **LTspice captures are the primary images** (folder [`ltspice/`](ltspice/): `schematics/` and `waveforms/`). Each is exported by LTspice itself as a vector EMF (*Export image to .emf*), one window at a time: the schematic alone, or the waveform window alone, maximised. They are then rendered to PNG. Colours are LTspice's own; your *Print Monochrome* setting is switched off only during capture and then restored. To regenerate: `sim/tools/capture_all.ps1`.
+- **LTspice captures are the primary images** (folder [`ltspice/`](ltspice/): `schematics/` and `waveforms/`). Each is exported by LTspice itself as a vector EMF (*Export image to .emf*), one window at a time: the schematic alone, or the waveform window alone, maximised. They are then rendered to PNG. Colours are LTspice's own; your *Print Monochrome* setting is switched off only during capture and then restored.
 - **Matplotlib plots** (folder [`plots/`](plots/)) are the **backup / repo versions**: the same `.raw` data with titles, hand-calc vs simulated boxes, and annotations ([`sim/tools/plots.py`](../sim/tools/plots.py)).
 - **Op-amp:** the LT6020 throughout the signal path. U7/U8 (lead-off comparators) are LTspice's UniversalOpAmp2 set to OPA2333 values, because they need rail-to-rail inputs. See "Model notes" below.
 
@@ -70,6 +70,3 @@ results/
 └── data/                   measured.json (every number in the tables), S2_mc_results.json (1000 Monte Carlo runs)
 ```
 
-## Reproduce
-
-See [`sim/README.md`](../sim/README.md) for all the commands (build, run, Monte Carlo, plots, LTspice captures).
