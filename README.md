@@ -62,27 +62,6 @@ Simulating the whole system, not just each stage, exposed problems that the stag
     └── data/             every measured number (measured.json) and the Monte Carlo runs
 ```
 
-## Reproducing the results
-
-**You need:** Windows, [LTspice 24](https://www.analog.com/ltspice), Python 3.11+, and `pip install -r requirements.txt`.
-
-To just look at the circuits, open any `.asc` in `sim/benches/` with LTspice and press Run; the `.plt` next to it opens the matching traces.
-
-To regenerate everything:
-
-```bash
-cd sim/tools
-python benches.py build      # write the .asc files and export netlists with LTspice
-python benches.py run        # run every bench in LTspice batch mode
-python benches.py mc         # CMRR Monte Carlo, 1000 runs
-python plots.py              # annotated plots + results/data/measured.json
-python make_plt.py           # LTspice plot settings
-powershell -File capture_all.ps1 -benches "S4_chain_ac"                  # LTspice schematic image
-powershell -File capture_all.ps1 -benches "S4_chain_ac" -kind waveform   # LTspice waveform image
-```
-
-Details for each script are in [sim/README.md](sim/README.md). The capture script drives the LTspice window, so leave the mouse and keyboard alone while it runs.
-
 ## Verification status
 
 | Item | Calculated | Simulated | Built |
